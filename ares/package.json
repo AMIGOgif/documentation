@@ -1,0 +1,25 @@
+{
+  "name": "ares-ai",
+  "version": "0.1.0",
+  "description": "ARES AI - Autonomous Research and Engineering System: a multi-agent orchestration platform",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/src/index.js",
+  "bin": {
+    "ares": "dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "npm run build && node --test --test-reporter=spec \"dist/test/*.test.js\"",
+    "test:unit": "node --test --test-reporter=spec \"dist/test/*.test.js\"",
+    "dashboard": "node dist/src/cli.js dashboard",
+    "demo": "node dist/src/cli.js demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0"
+  }
+}

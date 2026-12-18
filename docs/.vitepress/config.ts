@@ -397,6 +397,7 @@ const config = defineConfig({
         link: "https://automa-docs-old.vercel.app/",
       },
       { text: "Extension Builder", link: "/extension-builder/" },
+      { text: "ARES AI", link: "/ares/" },
       { text: "Help Translate", link: "/help-translate" },
     ],
     algolia: {
@@ -411,6 +412,16 @@ const config = defineConfig({
           items: [
             { text: "Introduction", link: "/" },
             { text: "Quick Start", link: "/guide/quick-start" },
+          ],
+        },
+        {
+          text: "ARES AI",
+          collapsed: false,
+          items: [
+            { text: "Overview", link: "/ares/" },
+            { text: "Architecture", link: "/ares/architecture" },
+            { text: "Agents", link: "/ares/agents" },
+            { text: "Usage & Dashboard", link: "/ares/usage" },
           ],
         },
         {

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARES AI — Mission Control</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">Λ</span>
+      <div>
+        <h1>ARES <span>AI</span></h1>
+        <p>Autonomous Research &amp; Engineering System</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span id="sys-status" class="badge badge-idle">connecting…</span>
+      <span id="sys-provider" class="badge badge-ghost" title="Reasoning provider">—</span>
+      <span id="sys-sse" class="badge badge-ghost" title="Live stream">○</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-new-task" class="btn btn-primary">＋ New Task</button>
+      <button id="btn-stop" class="btn btn-danger">■ Stop</button>
+      <button id="btn-resume" class="btn btn-ghost" hidden>▶ Resume</button>
+    </div>
+  </header>
+
+  <section class="metrics" id="metrics">
+    <div class="metric"><b id="m-tasks">0</b><span>tasks</span></div>
+    <div class="metric"><b id="m-completed">0</b><span>completed</span></div>
+    <div class="metric"><b id="m-failed">0</b><span>failed</span></div>
+    <div class="metric"><b id="m-steps">0/0</b><span>steps done</span></div>
+    <div class="metric"><b id="m-approvals">0</b><span>approvals pending</span></div>
+    <div class="metric"><b id="m-memory">0</b><span>memory records</span></div>
+    <div class="metric"><b id="m-events">0</b><span>events</span></div>
+  </section>
+
+  <main class="grid">
+    <!-- AGENTS -->
+    <section class="panel" id="panel-agents">
+      <h2>Agents <span class="hint">5 roles · permission-isolated</span></h2>
+      <div id="agents" class="agents"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="panel panel-wide" id="panel-tasks">
+      <h2>Tasks <span class="hint" id="task-hint">click a task for detail</span></h2>
+      <div class="task-layout">
+        <div id="tasks" class="task-list"></div>
+        <div id="task-detail" class="task-detail">
+          <p class="empty">No task selected.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="panel" id="panel-approvals">
+      <h2>Approval Gate <span class="hint">fail-closed</span></h2>
+      <div id="approvals-pending" class="approvals">
+        <p class="empty">No pending approvals.</p>
+      </div>
+      <details id="approval-history-wrap" hidden>
+        <summary>History</summary>
+        <div id="approvals-history" class="approval-history"></div>
+      </details>
+    </section>
+
+    <!-- LIVE LOG -->
+    <section class="panel panel-wide" id="panel-log">
+      <h2>
+        Live Log
+        <span class="log-tools">
+          <select id="log-level">
+            <option value="all">all levels</option>
+            <option value="error">errors</option>
+            <option value="warn">warnings+</option>
+            <option value="info">info+</option>
+          </select>
+          <input id="log-filter" type="search" placeholder="filter…" />
+          <label class="chk"><input type="checkbox" id="log-autoscroll" checked /> autoscroll</label>
+          <button id="log-clear" class="btn btn-mini">clear</button>
+        </span>
+      </h2>
+      <div id="log" class="log"></div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="panel" id="panel-memory">
+      <h2>Project Memory <span class="hint">decisions · results · verdicts</span></h2>
+      <form id="memory-form" class="memory-form">
+        <input id="memory-q" type="search" placeholder="search memory…" />
+        <button class="btn btn-mini" type="submit">Search</button>
+      </form>
+      <div id="memory-results" class="memory-results"><p class="empty">Type to search persisted decisions.</p></div>
+    </section>
+  </main>
+
+  <!-- NEW TASK MODAL -->
+  <dialog id="dlg-new-task">
+    <form method="dialog" class="task-form" id="task-form">
+      <h3>Submit new task</h3>
+      <p class="hint">TaskSpec JSON — steps form a DAG (<code>deps</code>), optional <code>acceptance</code> criteria.</p>
+      <textarea id="task-json" spellcheck="false"></textarea>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="btn-load-example">Load example</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="btn-cancel-task">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit-task">Submit &amp; Run</button>
+      </div>
+      <p id="task-form-error" class="form-error" hidden></p>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
